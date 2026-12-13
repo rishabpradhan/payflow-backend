@@ -35,8 +35,9 @@ public class SecurityConfig {
                 .cors(crs -> corsFilter())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS).permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/signin").permitAll()
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/signup").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers("/api/v1/**").authenticated()
                         .requestMatchers("/actuator/health/**").hasRole("admin")
                 )
@@ -58,6 +59,7 @@ public class SecurityConfig {
         config.setAllowedMethods(List.of("PUT", "PATCH", "POST", "GET", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "X-Correlation-Id", "Content-Type"));
         config.setExposedHeaders(List.of("X-Correlation-Id"));
+        config.setAllowCredentials(true);
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

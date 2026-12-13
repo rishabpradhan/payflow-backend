@@ -147,7 +147,7 @@ public class UserServiceImpl implements UserService {
             var issueTokenPair  = tokenMgmtService.issueTokens(userDetail);
             TokenResponse tokenResponse = new TokenResponse(issueTokenPair.accessToken(), issueTokenPair.refreshToken());
 
-            return new ResponseEntity<>(APIResponse.apiResponse(ResponseCode.SUCCESS.getCode(), ResponseStatus.SUCCESS.getCode(), "", tokenResponse),HttpStatus.OK);
+            return new ResponseEntity<>(APIResponse.apiResponse(ResponseCode.SUCCESS.getCode(), ResponseStatus.SUCCESS.getCode(), "User login successfully", tokenResponse),HttpStatus.OK);
         } catch (Exception e) {
             log.error("Failed to login :{}",e.getMessage());
             return new ResponseEntity<>(APIResponse.apiResponse(ResponseCode.NOT_FOUND.getCode(), ResponseStatus.FAILED.getCode(), "Failed to login", Collections.emptyList()),HttpStatus.INTERNAL_SERVER_ERROR);

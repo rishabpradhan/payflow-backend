@@ -30,7 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenMgmtService tokenMgmtService;
     private final CustomUserDetailsService userDetailsService;
     private static final String CORRELATION_HEADER = "X-CORRELATION-ID";
-    private static final Set<String> PUBLIC_ENDPOINTS = Set.of("/api/v1/auth/signup", "/api/v1/auth/signin");
+    private static final Set<String> PUBLIC_ENDPOINTS = Set.of("/api/v1/auth/login", "/api/v1/auth/signup");
     private final JwtTokenRevocationService revocationService;
 
     private static final Logger log = LoggerFactory.getLogger(JwtAuthenticationFilter.class);
