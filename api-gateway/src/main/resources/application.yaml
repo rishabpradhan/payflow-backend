@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: api-gateway
+  lifecycle:
+    timeout-per-shutdownphase: 20s
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWK_SET_URI:http://localhost:9090/.well-know/jwks.json}
+          issuer-uri: ${JWT_ISSUER:http://localhost:9090}
+          jws-algorithms: RS256
+app:
+  cors:
+    allowed-origins: http://localhost:4200, http://127.0.0.1:4200
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,X-Correlation-Id
+    exposed-headers: X-Correlation-Id
+    max-age: 30m
+
+management:
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+  endpoints:
+    web:
+      exposure:
+        include:health,info,metrics,prometheus
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful

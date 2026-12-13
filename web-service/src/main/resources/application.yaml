@@ -1,0 +1,55 @@
+
+spring:
+  application:
+    name: web-service
+
+  # Async configuration
+  app:
+    async:
+      core-pool-size: 8
+      max-pool-size: 32
+      queue-capacity: 500
+      keep-alive-seconds: 60
+      await-termination-seconds: 60
+
+  # PostgreSQL Database
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pay-pal
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+    # HikariCP
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      pool-name: UserMgmtHikariPool
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Spring Session
+  session:
+    jdbc:
+      initialize-schema: never
+
+server:
+  port: 8080
+
+#logging:
+#  level:
+#    org.springframework.security: DEBUG
+#    org.springframework.web: INFO
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.orm.jdbc.bind: TRACE

@@ -1,0 +1,14 @@
+cloud:
+  gateway:
+    server:
+      httpclient:
+        connect-timeout: 2000
+      default-filters:
+        - DedupResponseHeader=X-Correlation-Id
+      routes:
+          -id: auth-endpoints
+          uri: lb://auth-service
+          predicates:
+            -Path=/api/v1/auth/**
+          filters:
+            - StripPrefix=2
