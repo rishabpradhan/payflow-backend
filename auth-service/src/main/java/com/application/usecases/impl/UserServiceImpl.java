@@ -17,6 +17,9 @@ import com.domain.enums.ActivityAction;
 import com.domain.enums.LedgerModules;
 import com.domain.enums.Roles;
 import com.domain.enums.Status;
+import com.infrastructure.entity.WalletDetail;
+import com.enums.BankAccountStatus;
+import com.enums.Currency;
 import com.enums.ResponseCode;
 import com.enums.ResponseStatus;
 import com.exceptions.BusinessExceptions;
@@ -101,8 +104,13 @@ public class UserServiceImpl implements UserService {
 
                 var tokenPair = tokenMgmtService.issueTokens(userDetail);
                 TokenResponse tokenResponse = new TokenResponse(tokenPair.accessToken(), tokenPair.refreshToken() );
+                WalletDetail walletDetail = new WalletDetail();
+                walletDetail.setAmount(null);
+                walletDetail.setCurrency(Currency.NPR);
+                walletDetail.setBankAccountStatus(BankAccountStatus.UNLINKED);
+                walletDetail.setUserDetail(userDetail);
 
-               GenericLedgerRequestDto genericLedgerRequestDto = ledgerReportUtils.create(
+                GenericLedgerRequestDto genericLedgerRequestDto = ledgerReportUtils.create(
                         LedgerModules.AUTH_SERVICE,
                         ActivityAction.CREATE,
                         null,
